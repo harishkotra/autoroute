@@ -1,0 +1,39 @@
+# AutoRoute Configuration
+# Set API keys via environment variables or .env file
+
+providers:
+  default: openai
+
+  openai:
+    api_key: ${OPENAI_API_KEY}
+    model: gpt-4o
+
+  anthropic:
+    api_key: ${ANTHROPIC_API_KEY}
+    model: claude-sonnet-4-6
+
+  openai_compatible:
+    api_key: ${OPENAI_COMPATIBLE_API_KEY}
+    base_url: ${OPENAI_COMPATIBLE_BASE_URL}
+    model: gpt-4o-mini
+
+  ollama:
+    base_url: http://localhost:11434
+    model: llama3.1
+
+  lmstudio:
+    base_url: http://localhost:1234/v1
+    api_key: lmstudio
+    model: lmstudio-community/Meta-Llama-3.1-8B-Instruct
+
+routing:
+  threshold: 0.75           # self-eval score to accept output (0.0-1.0)
+  handoff_budget: 3         # max handoffs before forced accept
+  eval_model_provider: openai  # cheap provider for scoring evaluations
+  eval_model_id: gpt-4o-mini   # cheap model for scoring evaluations
+  starting_agent: auto      # "auto" = router decides, or profile name
+
+display:
+  show_evaluations: true
+  show_handoff_log: true
+  show_agent_meta: true
