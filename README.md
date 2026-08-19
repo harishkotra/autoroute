@@ -11,6 +11,9 @@ No hardcoded routing rules. No manual orchestration. The system decides in real 
 
 > **TL;DR:** AutoRoute is a Python prototype that turns "which model should handle this task?" into a runtime decision made by the agents themselves, and lets you see the whole journey — classification → execution → self-scoring → firing → handoff → final answer.
 
+<img width="1884" height="1316" alt="autoroute-example" src="https://github.com/user-attachments/assets/47a7cc56-e4d3-4a82-9282-84be598a2781" />
+
+
 ---
 
 ## Why This Is Interesting
